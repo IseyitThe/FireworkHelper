@@ -17,7 +17,7 @@ public class Fireworkhelper implements ModInitializer {
                 "key.fireworkhelper.use_firework",
                 InputUtil.Type.KEYSYM,
                 GLFW.GLFW_KEY_R,
-                "category.fireworkhelper.keys"
+                KeyBinding.Category.MISC
         ));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> onTick());
