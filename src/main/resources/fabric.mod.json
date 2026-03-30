@@ -12,7 +12,7 @@
   "icon": "assets/fireworkhelper/icon.png",
   "environment": "client",
   "entrypoints": {
-    "main": [
+    "client": [
       "me.seyit.fireworkhelper.Fireworkhelper"
     ]
   },
@@ -20,8 +20,9 @@
     "fireworkhelper.mixins.json"
   ],
   "depends": {
-    "fabricloader": "*",
-    "fabric": "*",
-    "minecraft": ">=1.21.9"
+    "fabricloader": ">=0.18.5",
+    "fabric-api": "*",
+    "java": ">=25",
+    "minecraft": "~26.1"
   }
 }
