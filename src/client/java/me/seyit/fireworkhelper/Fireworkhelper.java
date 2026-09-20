@@ -5,7 +5,6 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
-import org.lwjgl.glfw.GLFW;
 
 public class Fireworkhelper implements ClientModInitializer {
 
@@ -15,8 +14,8 @@ public class Fireworkhelper implements ClientModInitializer {
     public void onInitializeClient() {
         useFireworkKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.fireworkhelper.use_firework",
-                InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_R,
+                InputConstants.Type.KEYBOARD,
+                InputConstants.KEY_R,
                 KeyMapping.Category.MISC
         ));
 
