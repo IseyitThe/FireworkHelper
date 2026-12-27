@@ -22,7 +22,9 @@ public final class FireworkUtils {
 
         if (!selectFirework()) {
             previousSlot = -1;
-            useFromInventory();
+            if (FireworkConfig.get().useOnInventory) {
+                useFromInventory();
+            }
             return;
         }
 
@@ -50,8 +52,8 @@ public final class FireworkUtils {
 
     // No rocket on the hotbar: swap one into the held slot, fire it, swap back.
     private static void useFromInventory() {
-        // Only safe while no container is open.
-        if (MC.player.containerMenu != MC.player.inventoryMenu) {
+        // Only safe while no screen or container is open.
+        if (MC.gui.screen() != null || MC.player.containerMenu != MC.player.inventoryMenu) {
             return;
         }
 
