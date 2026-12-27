@@ -1,4 +1,8 @@
 {
   "category.fireworkhelper.keys": "Firework Helper",
-  "key.fireworkhelper.use_firework": "Use Firework"
-} 
+  "key.fireworkhelper.use_firework": "Use Firework",
+  "screen.fireworkhelper.config.title": "Firework Helper Settings",
+  "config.fireworkhelper.use_on_inventory": "Use on Inventory",
+  "config.fireworkhelper.use_on_inventory.tooltip": "Allows using fireworks directly from your main inventory when none are in your hotbar.",
+  "config.fireworkhelper.use_on_inventory.warning": "Warning: Using fireworks directly from your inventory sends inventory swap packets while flying, which may trigger anti-cheat systems and result in a ban on some multiplayer servers. Disabled by default — enable at your own risk."
+}
