@@ -14,14 +14,17 @@
   "entrypoints": {
     "main": [
       "me.seyit.fireworkhelper.Fireworkhelper"
+    ],
+    "modmenu": [
+      "me.seyit.fireworkhelper.ModMenuIntegration"
     ]
   },
   "mixins": [
     "fireworkhelper.mixins.json"
   ],
   "depends": {
-    "fabricloader": ">=${loader_version}",
+    "fabricloader": "*",
     "fabric": "*",
-    "minecraft": "${minecraft_version}"
+    "minecraft": ">=1.21.6 <=1.21.8"
   }
 }
