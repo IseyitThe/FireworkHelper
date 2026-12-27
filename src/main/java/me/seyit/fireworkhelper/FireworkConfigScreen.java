@@ -1,13 +1,12 @@
 package me.seyit.fireworkhelper;
 
+import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.tooltip.Tooltip;
 import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.client.gui.widget.CyclingButtonWidget;
-import net.minecraft.client.gui.widget.DirectionalLayoutWidget;
-import net.minecraft.client.gui.widget.MultilineTextWidget;
-import net.minecraft.client.gui.widget.ThreePartsLayoutWidget;
 import net.minecraft.screen.ScreenTexts;
+import net.minecraft.text.OrderedText;
 import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
 
@@ -19,7 +18,6 @@ public class FireworkConfigScreen extends Screen {
             .formatted(Formatting.RED);
 
     private final Screen parent;
-    private ThreePartsLayoutWidget layout;
 
     public FireworkConfigScreen(Screen parent) {
         super(TITLE);
@@ -28,42 +26,35 @@ public class FireworkConfigScreen extends Screen {
 
     @Override
     protected void init() {
-        this.layout = new ThreePartsLayoutWidget(this);
-        this.layout.addHeader(this.title, this.textRenderer);
-
-        DirectionalLayoutWidget content = DirectionalLayoutWidget.vertical().spacing(12);
-        content.getMainPositioner().alignHorizontalCenter();
+        int centerX = this.width / 2;
+        int centerY = this.height / 2;
 
         FireworkConfig config = FireworkConfig.get();
-        content.add(
+        this.addDrawableChild(
                 CyclingButtonWidget.onOffBuilder(config.useOnInventory)
                         .tooltip(value -> Tooltip.of(USE_ON_INVENTORY_TOOLTIP))
-                        .build(0, 0, 220, 20, USE_ON_INVENTORY_LABEL, (button, value) -> {
+                        .build(centerX - 110, centerY - 30, 220, 20, USE_ON_INVENTORY_LABEL, (button, value) -> {
                             config.useOnInventory = value;
                             FireworkConfig.save();
                         })
         );
 
-        MultilineTextWidget warning = new MultilineTextWidget(USE_ON_INVENTORY_WARNING, this.textRenderer)
-                .setMaxWidth(310)
-                .setCentered(true);
-        content.add(warning);
-
-        this.layout.addBody(content);
-        this.layout.addFooter(
+        this.addDrawableChild(
                 ButtonWidget.builder(ScreenTexts.DONE, button -> this.close())
-                        .width(200)
+                        .dimensions(centerX - 100, this.height - 27, 200, 20)
                         .build()
         );
-
-        this.layout.forEachChild(this::addDrawableChild);
-        this.refreshWidgetPositions();
     }
 
     @Override
-    protected void refreshWidgetPositions() {
-        if (this.layout != null) {
-            this.layout.refreshPositions();
+    public void render(DrawContext context, int mouseX, int mouseY, float delta) {
+        super.render(context, mouseX, mouseY, delta);
+        context.drawCenteredTextWithShadow(this.textRenderer, this.title, this.width / 2, 20, 0xFFFFFFFF);
+
+        int y = this.height / 2 + 2;
+        for (OrderedText line : this.textRenderer.wrapLines(USE_ON_INVENTORY_WARNING, 310)) {
+            context.drawCenteredTextWithShadow(this.textRenderer, line, this.width / 2, y, 0xFFFF5555);
+            y += this.textRenderer.fontHeight + 2;
         }
     }
 
